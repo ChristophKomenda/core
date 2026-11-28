@@ -54,6 +54,18 @@
       },
       "subscribers_count": {
         "default": "mdi:glasses"
+      },
+      "traffic_clones": {
+        "default": "mdi:source-repository"
+      },
+      "traffic_unique_clones": {
+        "default": "mdi:account-multiple"
+      },
+      "traffic_unique_views": {
+        "default": "mdi:account-eye"
+      },
+      "traffic_views": {
+        "default": "mdi:eye"
       }
     }
   }

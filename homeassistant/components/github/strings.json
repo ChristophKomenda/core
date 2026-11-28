@@ -97,6 +97,22 @@
       "subscribers_count": {
         "name": "Watchers",
         "unit_of_measurement": "watchers"
+      },
+      "traffic_clones": {
+        "name": "Clones (14 days)",
+        "unit_of_measurement": "clones"
+      },
+      "traffic_unique_clones": {
+        "name": "Unique cloners (14 days)",
+        "unit_of_measurement": "cloners"
+      },
+      "traffic_unique_views": {
+        "name": "Unique visitors (14 days)",
+        "unit_of_measurement": "visitors"
+      },
+      "traffic_views": {
+        "name": "Views (14 days)",
+        "unit_of_measurement": "views"
       }
     }
   }

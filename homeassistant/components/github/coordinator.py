@@ -1,6 +1,7 @@
 """Custom data update coordinator for the GitHub integration."""
 
 from dataclasses import dataclass
+from time import monotonic
 from typing import Any, override
 
 from aiogithubapi import (
@@ -178,6 +179,8 @@ class GitHubDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._last_response: GitHubResponseModel[dict[str, Any]] | None = None
         self._subscription_id: str | None = None
         self.data = {}
+        self._traffic_data: dict[str, int | None] = {}
+        self._traffic_updated_at: float | None = None
 
         super().__init__(
             hass,
@@ -206,7 +209,48 @@ class GitHubDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise UpdateFailed(exception) from exception
 
         self._last_response = response
-        return response.data["data"]["repository"]
+        data = response.data["data"]["repository"]
+
+        await self._async_update_traffic()
+
+        return {**data, **self._traffic_data}
+
+    async def _async_update_traffic(self) -> None:
+        """Refresh rolling repository traffic metrics."""
+        now = monotonic()
+
+        # Repository events may trigger frequent coordinator refreshes.
+        # Traffic data does not require the same refresh frequency.
+        if (
+            self._traffic_updated_at is not None
+            and now - self._traffic_updated_at
+            < FALLBACK_UPDATE_INTERVAL.total_seconds()
+        ):
+            return
+
+        self._traffic_updated_at = now
+        traffic_data: dict[str, int | None] = {}
+
+        for metric, fetch in (
+            ("views", self._client.repos.traffic.views),
+            ("clones", self._client.repos.traffic.clones),
+        ):
+            try:
+                response = await fetch(self.repository)
+            except GitHubException:
+                # Traffic requires additional repository permissions.
+                # Failure must not affect regular repository sensors.
+                LOGGER.debug(
+                    "Traffic %s unavailable for %s",
+                    metric,
+                    self.repository,
+                )
+                continue
+
+            traffic_data[f"traffic_{metric}"] = response.data.count
+            traffic_data[f"traffic_unique_{metric}"] = response.data.uniques
+
+        self._traffic_data = traffic_data
 
     async def _handle_event(self, event: GitHubEventModel) -> None:
         """Handle an event."""

@@ -38,6 +38,42 @@ class GitHubSensorEntityDescription(SensorEntityDescription):
 
 SENSOR_DESCRIPTIONS: tuple[GitHubSensorEntityDescription, ...] = (
     GitHubSensorEntityDescription(
+        key="traffic_views",
+        translation_key="traffic_views",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        state_class=SensorStateClass.MEASUREMENT,
+        avabl_fn=lambda data: data.get("traffic_views") is not None,
+        value_fn=lambda data: data.get("traffic_views"),
+    ),
+    GitHubSensorEntityDescription(
+        key="traffic_unique_views",
+        translation_key="traffic_unique_views",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        state_class=SensorStateClass.MEASUREMENT,
+        avabl_fn=lambda data: data.get("traffic_unique_views") is not None,
+        value_fn=lambda data: data.get("traffic_unique_views"),
+    ),
+    GitHubSensorEntityDescription(
+        key="traffic_clones",
+        translation_key="traffic_clones",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        state_class=SensorStateClass.MEASUREMENT,
+        avabl_fn=lambda data: data.get("traffic_clones") is not None,
+        value_fn=lambda data: data.get("traffic_clones"),
+    ),
+    GitHubSensorEntityDescription(
+        key="traffic_unique_clones",
+        translation_key="traffic_unique_clones",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        state_class=SensorStateClass.MEASUREMENT,
+        avabl_fn=lambda data: data.get("traffic_unique_clones") is not None,
+        value_fn=lambda data: data.get("traffic_unique_clones"),
+    ),
+    GitHubSensorEntityDescription(
         key="discussions_count",
         translation_key="discussions_count",
         entity_category=EntityCategory.DIAGNOSTIC,

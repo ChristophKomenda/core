@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiogithubapi import (
     GitHubAuthenticatedUserModel,
+    GitHubException,
     GitHubLoginDeviceModel,
     GitHubLoginOauthModel,
     GitHubRateLimitModel,
@@ -161,4 +162,10 @@ def github_client(hass: HomeAssistant) -> Generator[AsyncMock]:
         )
         client.user.get = AsyncMock(return_value=user_response_mock)
         client.repos.events.subscribe = AsyncMock()
+        client.repos.traffic.views = AsyncMock(
+            side_effect=GitHubException("Traffic unavailable")
+        )
+        client.repos.traffic.clones = AsyncMock(
+            side_effect=GitHubException("Traffic unavailable")
+        )
         yield client
