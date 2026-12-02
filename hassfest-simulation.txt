@@ -1,0 +1,10 @@
+Quality scale schema: 54/54
+Simulated Bronze: 20/20
+Manifest ordering: PASS
+Targeted Hassfest: PASS
+Core metadata generation: PASS
+Full repository Hassfest: PASS
+
+Simulation only.
+External documentation and brands review outstanding.
+No official Bronze certification claimed.

@@ -1,0 +1,2 @@
+cdafd7092dec2eeda116c14f322e3de5d1293f418c0504db3e28fc8a5042eb3d  core_integrations/pironman5/icon.png
+5796ce2347bba5a455797843ed390725c875416dc10f1714430906a6476bf4f3  core_integrations/pironman5/icon@2x.png
